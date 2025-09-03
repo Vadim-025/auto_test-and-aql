@@ -1,0 +1,21 @@
+# запрашиваеи публичный ключ
+cat ~/.ssh/id_ed25519.pub
+# подключаемся к серверу
+ssh f42da37c-84a5-4317-add6-2eb798ad19b9@serverhub.praktikum-services.ru -p 4554
+# подключаемся к базе данных
+psql -U morty -d scooter_rent
+# вводим пароль
+smith
+# просмотр команд
+\?  
+# выход
+q
+
+# отображение списка всех таблиц 
+\dt
+
+# Представь: тебе нужно проверить, отображается ли созданный заказ в базе данных.
+# Для этого: выведи список логинов курьеров с количеством их заказов в статусе «В доставке» (поле inDelivery = true). 
+SELECT "Couriers".login, COUNT("Orders"."courierId") FROM "Couriers" INNER JOIN "Orders" ON "Couriers".id = "Orders"."courierId" WHERE "Orders"."inDelivery" = True GROUP BY "Couriers".login;
+--Вывести все трекеры заказов и их статусы.  
+SELECT track, CASE WHEN finished THEN 2 WHEN cancelled THEN -1 WHEN "inDelivery" THEN 1 ELSE 0 END AS status FROM "Orders";
